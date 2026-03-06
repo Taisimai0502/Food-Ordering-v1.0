@@ -1,0 +1,473 @@
+ @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+    /* ==================================== */
+    /* 1. GLOBAL & CONTAINER STYLES */
+    /* ==================================== */
+    body {
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8f9fa; /* Nền nhẹ nhàng */
+    }
+
+    .kitchen-section {
+        padding: 20px 0;
+        max-width: 1200px; 
+        margin: auto;
+    }
+
+    /* ==================================== */
+    /* 2. PIZZA CARD STYLES */
+    /* ==================================== */
+    .pizza-card {
+        margin-bottom: 20px;
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+        background-color: white;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        position: relative; /* Để định vị nút + */
+    }
+
+    .pizza-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .pizza-img-container {
+        height: 180px; 
+        overflow: hidden;
+        position: relative;
+    }
+
+    .pizza-img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Sticker Sale 50% */
+    .sale-sticker {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background-color: #ff5722; /* Màu cam/đỏ cho sale */
+        color: white;
+        padding: 3px 8px;
+        border-radius: 5px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        z-index: 10;
+    }
+
+    .pizza-body {
+        padding: 10px 15px 15px 15px; /* Giảm padding trên 1 chút */
+        display: flex;
+        flex-direction: column;
+    }
+
+    .pizza-title {
+        font-size: 1.0rem;
+        font-weight: 500; /* Medium weight */
+        color: #333;
+        margin-bottom: 5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Dòng chi tiết (Rating và Time) */
+    .pizza-sub-details {
+        display: flex;
+        align-items: center;
+        margin-top: 5px;
+        margin-bottom: 10px;
+        font-size: 0.85rem;
+        color: #666;
+    }
+
+    .pizza-sub-details i {
+        margin-right: 5px;
+        width: 15px;
+        text-align: center;
+    }
+
+    .star-icon {
+        color: #ffc107;
+        margin-right: 3px;
+    }
+    
+    .time-details {
+        margin-left: 15px; /* Khoảng cách giữa rating và time */
+    }
+
+    /* Giá và nút + */
+    .pizza-price-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .pizza-price {
+        font-size: 1.0rem;
+        font-weight: bold;
+        color: #333; /* Màu đen như trong ảnh */
+    }
+
+    /* Nút Cộng "+" (Đã điều chỉnh vị trí và kích thước nhỏ hơn) */
+    .add-to-cart-btn {
+        position: absolute;
+        bottom: 10px; /* Cách dưới (cùng hàng với giá) */
+        right: 15px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background-color: #ffcc00; /* Màu vàng theo ảnh */
+        color: #333; /* Màu đen */
+        border: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.0rem;
+        cursor: pointer;
+        transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .add-to-cart-btn:hover {
+        background-color: #e6b800;
+        transform: scale(1.1);
+    }
+    
+    /* ==================================== */
+    /* 3. FILTER BUTTONS (DẠNG HỘP CÓ VIỀN) */
+    /* ==================================== */
+    .filter-buttons-container { /* Sử dụng lại container cho nhóm */
+        display: flex;
+        border: 1px solid #ffcc00; /* Viền màu vàng cam */
+        border-radius: 8px; /* Bo góc ngoài */
+        overflow: hidden; 
+        margin-bottom: 20px;
+        max-width: 500px; 
+        background-color: white;
+    }
+
+    .filter-btn-box { /* Thay thế filter-btn-pill */
+        flex: 1; 
+        padding: 8px 15px;
+        border: none;
+        background-color: white;
+        color: #333;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: background-color 0.2s, color 0.2s;
+        border-right: 1px solid #ffcc00; /* Đường kẻ phân cách */
+    }
+
+    .filter-btn-box:last-child {
+        border-right: none;
+    }
+
+    .filter-btn-box.active {
+        background-color: #ffcc00; /* Màu vàng cam khi active */
+        color: white;
+        font-weight: bold;
+    }
+
+    .filter-btn-box:hover:not(.active) {
+        background-color: #fffaf0; 
+    }
+    
+    /* ==================================== */
+    /* 4. DROPDOWN FILTERS */
+    /* ==================================== */
+    .filter-dropdown {
+        width: 150px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        padding: 5px 10px;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+    }
+    
+    /* ==================================== */
+    /* 5. LOAD MORE BUTTON */
+    /* ==================================== */
+    #loadMoreBtn {
+        color: #ffcc00 !important; 
+        border-color: #ffcc00 !important; 
+        border-radius: 20px; 
+        padding: 5px 20px;
+        font-weight: 500;
+    }
+    .blog-column {
+        display: flex; /* Bật Flexbox cho cột */
+        flex-direction: column; /* Xếp các card dọc */
+        padding: 0 8px; /* Giảm padding ngang giữa các cột (Tùy chỉnh) */
+    }
+    .blog-section {
+        padding: 40px 0;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .blog-title {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #333;
+    }
+    .blog-card {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 0; 
+        margin-bottom: 20px;
+}
+    .blog-card.side-post {
+        margin-bottom: 20px; /* Thêm khoảng cách giữa 2 bài nhỏ */
+}
+    .blog-image-container {
+        width: 100%;
+        height: 0;
+        padding-top: 55%; /* Ví dụ tỷ lệ 16:9 (hoặc 50% nếu là 2:1) */
+        position: relative;
+        overflow: hidden; /* Cắt ảnh nếu tràn */
+    }
+
+    .blog-image-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Đảm bảo ảnh đầy đủ mà không bị méo */
+}
+    .blog-content {
+    padding: 15px;
+    flex-grow: 0;
+}
+
+    .blog-card:hover img {
+        transform: scale(1.05);
+    }
+
+    .blog-content {
+        padding: 15px;
+    }
+    .blog-card.main-post .blog-image-container {
+        padding-top: 75%; /* Tỷ lệ ảnh cho Blog lớn */
+    }
+    .blog-content h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 8px;
+    }
+
+    .blog-content p {
+        font-size: 0.9rem;
+        color: #666;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* ==================================== */
+    /* 3. LAYOUT SPECIFIC STYLES (THEO SƠ ĐỒ) */
+    /* ==================================== */
+
+    /* 3.1. Main Blog Post (Thẻ lớn ở giữa) */
+    .main-post .blog-image-container {
+        height: 350px; /* Ảnh lớn hơn */
+    }
+
+    .main-post .blog-content h5 {
+        font-size: 1.3rem;
+    }
+
+    /* 3.2. Left & Right Posts (Thẻ nhỏ hơn) */
+    .left-post .blog-image-container,
+    .right-post .blog-image-container {
+        height: 150px; /* Ảnh nhỏ hơn */
+    }
+
+    
+    /* Thiết lập Flex/Row cho các nhóm để xếp chồng đúng theo sơ đồ Tablet */
+    @media (min-width: 768px) and (max-width: 991.98px) {
+        .blog-row-left, .blog-row-right {
+            display: flex;
+            flex-direction: column; /* Xếp dọc Left-post 1 & 2 */
+        }
+    }
+    
+    /* Điều chỉnh Main Post trên Tablet để nó nằm cạnh Left Post 1/2 */
+    @media (min-width: 768px) and (max-width: 991.98px) {
+        .main-post-col {
+            order: 1; /* Main post luôn ở giữa */
+        }
+        .left-post-col {
+            order: 0; /* Left post ở đầu */
+        }
+        .right-post-group-col {
+            order: 2; /* Right post ở cuối */
+            display: flex; /* Bật flex cho Right post group */
+            flex-direction: row; /* Chia Right-post 1 & 2 thành 2 cột nhỏ */
+        }
+        .right-post-group-col > .col-md-4 {
+            flex-basis: 50%; /* Chia đôi 2 cột Right Post */
+            max-width: 50%;
+        }
+    }
+
+    /* Tablet: Main Post chiếm phần còn lại của hàng 1 (8 cột) */
+    @media (min-width: 768px) and (max-width: 991.98px) {
+        /* Loại bỏ margin bottom trên Main post để nó sát vào Right post group */
+        .main-post-col .blog-card {
+            margin-bottom: 0;
+        }
+        /* Chiều cao cố định cho Main Post để căn chỉnh ngang hàng với Left Post Group */
+        .main-post .blog-image-container {
+            height: 380px; /* Điều chỉnh để cân với 2 Left Post */
+        }
+    }
+    /* CONTACT US SECTION STYLING */
+
+/* Cột Ảnh */
+.contact-image-column {
+    /* Đảm bảo ảnh luôn nằm giữa nếu cột to hơn ảnh */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Các trường input và textarea */
+.contact-input,
+.contact-textarea {
+    border-radius: 8px;
+    padding: 15px 20px;
+    border: 1px solid #e0e0e0;
+    font-size: 1rem;
+    color: #333;
+    /* Đảm bảo màu nền và border cho form */
+    background-color: #f9f9f9; 
+}
+
+.contact-textarea {
+    resize: none; /* Không cho phép kéo dãn textarea */
+}
+
+/* Nút Submit */
+.contact-submit-btn {
+    background-color: #ffc107; /* Màu vàng cam */
+    border: none;
+    color: #333;
+    font-weight: bold;
+    padding: 10px 30px;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+.contact-submit-btn:hover {
+    background-color: #e0a800;
+}
+
+/* Header Text */
+.contact-header h3 {
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+/* ---------------------------------------------------- */
+/* RESPONSIVE ADJUSTMENTS */
+/* ---------------------------------------------------- */
+
+/* Tablet và Mobile: Thêm khoảng cách giữa Form và Ảnh */
+@media (max-width: 991.98px) {
+    .contact-form-column {
+        /* Đảm bảo có khoảng cách bên dưới form khi trên mobile/tablet */
+        margin-bottom: 40px; 
+    }
+}
+/* ========================================================= */
+/* FOOTER SECTION STYLING */
+/* ========================================================= */
+
+#main-footer {
+    background-color: #28a745; /* Màu xanh lá cây đậm */
+    color: white;
+}
+
+.footer-container {
+    /* Đảm bảo container không bị tràn */
+    padding: 20px 15px;
+}
+
+/* Logo */
+.footer-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+}
+
+/* Navigation Menu */
+.footer-nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 30px; /* Khoảng cách giữa các mục menu */
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.footer-nav a:hover {
+    color: #f8f9fa; /* Màu trắng sáng hơn khi hover */
+}
+
+/* Social Icons */
+.footer-social .footer-icon {
+    font-size: 1.5rem;
+    margin-left: 15px;
+    color: white;
+    transition: color 0.3s;
+}
+
+.footer-social .footer-icon:hover {
+    color: #f8f9fa;
+}
+
+/* Divider Line */
+.footer-divider {
+    border-top: 1px solid rgba(255, 255, 255, 0.5); /* Đường kẻ trắng mờ */
+    width: 100%;
+    margin: 15px 0;
+}
+
+/* Copyright Text */
+.copyright-text {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8); /* Chữ bản quyền mờ hơn */
+    margin: 0;
+    padding-top: 10px;
+}
+
+/* --- Responsive Adjustments (Mobile) --- */
+@media (max-width: 767.98px) {
+    /* Trên Mobile/Tablet (dưới md), ẩn Menu, Logo và Social icons nằm ngang hàng */
+    .footer-top {
+        flex-direction: column; /* Xếp dọc Logo, Nav (dù đã ẩn), Social */
+        text-align: center;
+    }
+
+    .footer-logo {
+        margin-bottom: 15px;
+    }
+    
+    .footer-social {
+        margin-top: 15px;
+    }
+    
+    .footer-social .footer-icon {
+        margin: 0 10px; /* Khoảng cách đồng đều cho icons */
+    }
+}

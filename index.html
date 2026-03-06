@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Header Section</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cấu hình màu tùy chỉnh cho Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // MÀU XANH LÁ MỚI: #1AC073
+                        'custom-green': '#1AC073', 
+                        // Màu vàng cho nút Search
+                        'custom-yellow': '#FFC94A',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- PHẦN HEADER CHÍNH (Bao gồm Nav và Hero) -->
+    <header class="bg-custom-green min-h-[600px] sm:min-h-[700px] lg:min-h-[750px] pt-4 pb-12 rounded-b-3xl shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- THANH ĐIỀU HƯỚNG (NAVBAR) -->
+            <nav class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <span class="text-white text-3xl font-extrabold tracking-wider">WHAT2EAT</span>
+                </div>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8 text-lg font-medium">
+                        <a href="#" class="text-white hover:text-gray-200 transition duration-150">Home</a>
+                        <a href="#" class="text-white hover:text-gray-200 transition duration-150">About</a>
+                        <a href="#" class="text-white hover:text-gray-200 transition duration-150">Menu</a>
+                        <a href="#" class="text-white hover:text-gray-200 transition duration-150">Blog</a>
+                        <a href="#" class="text-white hover:text-gray-200 transition duration-150">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Icons (Search & Cart) -->
+                <div class="flex items-center space-x-6 text-white text-2xl">
+                    <!-- Icon Search -->
+                    <a href="#" class="hover:text-gray-200 transition duration-150" aria-label="Tìm kiếm">
+                        <!-- Search Icon (Lucide) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </a>
+                    <!-- Icon Cart -->
+                    <a href="#" class="hover:text-gray-200 transition duration-150" aria-label="Giỏ hàng">
+                        <!-- Shopping Cart Icon (Lucide) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button (Hamburger) -->
+                <!-- Thường dùng JS để toggle, ở đây chỉ làm phần hiển thị -->
+                <button type="button" class="md:hidden text-white hover:text-gray-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white" aria-controls="mobile-menu" aria-expanded="false" onclick="toggleMobileMenu()">
+                    <!-- Menu Icon (Lucide) -->
+                    <svg id="menu-icon-open" class="block h-8 w-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <!-- Close Icon (Lucide) - Hidden by default -->
+                    <svg id="menu-icon-close" class="hidden h-8 w-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </nav>
+
+            <!-- Menu Mobile (Hiện ra khi nhấn nút) -->
+            <div class="md:hidden mt-2 absolute w-full left-0 z-10 bg-white rounded-lg shadow-lg" id="mobile-menu" style="display: none;">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                    <!-- Đã thay đổi màu text thành custom-green -->
+                    <a href="#" class="text-custom-green block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100">Home</a>
+                    <a href="#" class="text-custom-green block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100">About</a>
+                    <a href="#" class="text-custom-green block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100">Menu</a>
+                    <a href="#" class="text-custom-green block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100">Blog</a>
+                    <a href="#" class="text-custom-green block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100">Contact</a>
+                </div>
+            </div>
+
+            <!-- HERO SECTION (Authen Home | Ảnh cooking man) -->
+            <div class="mt-10 lg:mt-20 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
+                
+                <!-- Cột 1: Nội dung (Authen Home) -->
+                <div class="lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white mb-6 max-w-lg">
+                        Authentic Home food in UK
+                    </h1>
+                    <p class="text-base sm:text-lg text-white mb-8 max-w-md">
+                        What2Eat is a courier service in which authentic home cook food is delivered to a customer.
+                    </p>
+
+                    <!-- Thanh tìm kiếm -->
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full max-w-md">
+                        <input type="text" placeholder="Search food you love" class="flex-grow p-3 rounded-xl border-2 border-transparent focus:border-custom-yellow focus:outline-none shadow-md text-gray-700 placeholder-gray-400 text-base">
+                        <!-- Đã thay đổi bg-[#FFC94A] thành bg-custom-yellow -->
+                        <button class="bg-custom-yellow text-gray-900 font-bold py-3 px-8 rounded-xl shadow-lg hover:bg-[#ffb700] transition duration-200 ease-in-out transform hover:scale-[1.02] active:scale-[0.98]">
+                            Search
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cột 2: Hình ảnh (Ảnh cooking man) -->
+                <div class="lg:w-1/2 mt-8 lg:mt-0 flex justify-center lg:justify-end">
+                    <div class="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg relative">
+                        
+                        <!-- 1. Thêm class blend-image để áp dụng CSS Filter -->
+                        <img src="public/images/101.png" 
+                            alt="Minh họa người đàn ông đang nấu ăn"
+                            class="w-full h-auto object-contain rounded-xl shadow-2xl max-h-[500px] blend-image"/>
+                        
+                        <!-- 2. Thêm lớp overlay màu xanh (opacity 10-20%) để tăng độ hòa lẫn -->
+                        <!-- Điều này chỉ hoạt động nếu hình ảnh là ảnh minh họa (illustration) có màu sắc tươi sáng -->
+                        <div class="absolute inset-0 bg-custom-green opacity-10 rounded-xl"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <div class="container kitchen-section">
+        <h2 class="mb-4">Home Kitchen</h2>
+
+        <div class="filter-buttons-container">
+            <button class="filter-btn-box active" data-filter="all">All</button>
+            <button class="filter-btn-box" data-filter="button">Button</button>
+            <button class="filter-btn-box" data-filter="delivery">Free delivery</button>
+            <button class="filter-btn-box" data-filter="new">New</button>
+            <button class="filter-btn-box" data-filter="coming">Coming</button>
+        </div>
+
+        <div class="row">
+            <div class="col-12 mb-4">
+                <select class="form-control filter-dropdown">
+                    <option>Filters</option>
+                    <option value="price-asc">Price Asc</option>
+                    <option value="rating-desc">Rating Desc</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="pizzaList" class="row">
+            <div class="col-12 text-center">Đang tải danh sách Pizza...</div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-12 text-center">
+                <button id="loadMoreBtn" class="btn btn-light border">Load more...</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <div class="container blog-section">
+        <h2 class="blog-title">Our Blog</h2>
+
+    </div>
+    <div id="blogList" class="row">
+            <div class="col-12 text-center">Đang tải danh sách Blogs...</div>
+        </div>
+    </div>
+    <section id="contact-us-section" class="py-5">
+    <div class="container contact-container">
+        <div class="row align-items-center">
+            
+            <div class="col-lg-6 col-12 contact-form-column">
+                <div class="contact-header mb-4">
+                    <h3>Do you have a question <br> or want to become a seller?</h3>
+                    <p class="text-secondary">Fill this form and our manager will contact you next 48 hours.</p>
+                </div>
+                
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="col-lg-6 mb-3">
+                            <input type="text" class="form-control contact-input" placeholder="Your Name" required>
+                        </div>
+                        
+                        <div class="col-lg-6 mb-3">
+                            <input type="email" class="form-control contact-input" placeholder="Your e-mail" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <textarea class="form-control contact-textarea" rows="5" placeholder="Your message" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-warning contact-submit-btn">
+                        Send Question
+                    </button>
+                </form>
+            </div>
+            
+            <div class="col-lg-6 col-12 text-center contact-image-column">
+                <img src="public/images/food-delivery-man-riding-motorcycles.png" alt="shipper">
+                            </div>
+            
+        </div>
+    </div>
+</section>
+<footer id="main-footer" class="py-4">
+    <div class="container footer-container">
+        
+        <div class="footer-top d-flex justify-content-between align-items-center mb-3">
+            
+            <div class="footer-logo">
+                WHAT2EAT
+            </div>
+            
+            <nav class="footer-nav d-none d-md-flex"> 
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#menu">Menu</a>
+                <a href="#blog">Blog</a>
+                <a href="#contact-us-section">Contact</a>
+            </nav>
+            
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-facebook-f footer-icon"></i></a>
+                <a href="#"><i class="fab fa-instagram footer-icon"></i></a>
+            </div>
+        </div>
+        
+        <div class="footer-divider my-4"></div>
+        
+        <div class="footer-bottom text-center">
+            <p class="copyright-text">Copyright @2021 What2eat</p>
+        </div>
+        
+    </div>
+</footer>
+    <script>
+    // =========================================================
+    // 1. GLOBAL CONSTANTS & VARIABLES (Biến toàn cục)
+    // =========================================================
+    const gBASE_URL = "https://64747ed27de100807b1b0fa4.mockapi.io/api/v1/";
+    const gAPI_URL_PIZZA = gBASE_URL + "pizza"; 
+    const gAPI_URL_BLOG = gBASE_URL + "blogs"; // Giữ nguyên /blogs theo yêu cầu trước
+
+    let allPizzas = []; 
+    let allBlogs = [];  
+    
+    // =========================================================
+    // 2. UTILITY FUNCTIONS (Hàm tiện ích)
+    // =========================================================
+
+    // Chức năng chuyển đổi menu mobile
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        const openIcon = document.getElementById('menu-icon-open');
+        const closeIcon = document.getElementById('menu-icon-close');
+        
+        if (menu.style.display === 'none' || menu.style.display === '') {
+            menu.style.display = 'block';
+            openIcon.classList.add('hidden');
+            closeIcon.classList.remove('hidden');
+        } else {
+            menu.style.display = 'none';
+            openIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+        }
+    }
+
+    // =========================================================
+    // 3. PIZZA SECTION LOGIC
+    // =========================================================
+
+    // Hàm tạo HTML cho một Card Pizza
+    function createPizzaCard(pizza) {
+        return `
+            <div class="col-lg-3 col-md-6 col-sm-12 pizza-item">
+                <div class="pizza-card">
+                    <div class="pizza-img-container">
+                        <img src="${pizza.imageUrl}" alt="${pizza.name}">
+                    </div>
+                    <div class="pizza-body">
+                        <div>
+                            <div class="pizza-title">${pizza.name}</div>
+                            <div class="pizza-details-wrapper">
+                                <div class="pizza-sub-details">
+                                    <i class="fas fa-star star-icon"></i>${pizza.rating}
+                                </div>
+                                <div class="pizza-sub-details">
+                                    <i class="fas fa-clock time-icon"></i>${pizza.time}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pizza-price-wrapper">
+                            <div class="pizza-price">$${pizza.price}</div>
+                        </div>
+                        <button class="add-to-cart-btn" data-pizza-id="${pizza.id}">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // Hàm hiển thị danh sách Pizza
+    function displayPizzas(pizzasToDisplay) {
+        let vHtml = '';
+        if (pizzasToDisplay && pizzasToDisplay.length > 0) {
+            pizzasToDisplay.forEach(function (pizza) {
+                vHtml += createPizzaCard(pizza);
+            });
+            $('#pizzaList').html(vHtml);
+        } else {
+            $('#pizzaList').html('<div class="col-12 text-center text-danger">Không tìm thấy món Pizza nào phù hợp.</div>');
+        }
+    }
+
+    // Hàm tải dữ liệu Pizza bằng jQuery
+    function loadPizzaList() {
+        if ($('#pizzaList').length) {
+            $('#pizzaList').html('<div class="col-12 text-center">Đang tải danh sách Pizza...</div>'); 
+
+            $.ajax({
+                url: gAPI_URL_PIZZA,
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    allPizzas = data; 
+                    displayPizzas(allPizzas); 
+
+                    if (allPizzas.length <= 8) { 
+                        $('#loadMoreBtn').hide();
+                    } else {
+                        $('#loadMoreBtn').show();
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Lỗi khi tải dữ liệu Pizza:", status, error);
+                    $('#pizzaList').html('<div class="col-12 text-center text-danger">Có lỗi xảy ra khi tải dữ liệu Pizza. Vui lòng thử lại.</div>');
+                    $('#loadMoreBtn').hide();
+                }
+            });
+        }
+    }
+    
+    // Hàm thiết lập sự kiện Pizza
+    function setupPizzaEvents() {
+        $('.filter-btn-pill').on('click', function() {
+            $('.filter-btn-pill').removeClass('active');
+            $(this).addClass('active');
+            const filterType = $(this).data('filter');
+            displayPizzas(allPizzas); 
+            console.log('Filter: ' + filterType + ' (Chức năng lọc cần logic xử lý dữ liệu)');
+        });
+
+        $('#loadMoreBtn').on('click', function() {
+            alert('Chức năng Load More cần logic phân trang thực tế!');
+            $(this).hide(); 
+        });
+
+        $(document).on('click', '.add-to-cart-btn', function() {
+            const pizzaId = $(this).data('pizza-id');
+            console.log('Đã thêm Pizza ID: ' + pizzaId + ' vào giỏ hàng!');
+        });
+    }
+
+    // =========================================================
+    // 4. BLOG SECTION LOGIC (ĐÃ ĐIỀU CHỈNH LAYOUT)
+    // =========================================================
+
+    /**
+     * Hàm tạo HTML cho một Blog Card dựa trên loại layout (Left, Main, Right).
+     * Đã điều chỉnh lớp CSS để khớp với layout mong muốn trong ảnh 2.
+     * @param {Object} blog - Dữ liệu blog
+     * @param {string} type - Loại: 'left', 'main', 'right'
+     * @returns {string} HTML cho blog card
+     */
+    function createBlogCard(blog, type) { // Bỏ tham số index vì không cần thiết ở đây nữa
+        let cardClasses = ''; // Không cần colClasses ở đây, sẽ bọc bên ngoài
+        
+        // Điều chỉnh các lớp card tùy thuộc vào loại
+        if (type === 'main') {
+            cardClasses = 'main-post';
+        } else {
+            cardClasses = 'side-post'; // Lớp chung cho các bài nhỏ bên trái/phải
+        }
+
+        return `
+            <div class="blog-card ${cardClasses}">
+                <div class="blog-image-container">
+                    <img src="${blog.imageUrl}" alt="${blog.title}">
+                </div>
+                <div class="blog-content">
+                    <h5>${blog.title}</h5>
+                    <p>${blog.description}</p>
+                </div>
+            </div>
+        `;
+    }
+
+    /**
+     * Hàm phân loại và hiển thị Blogs theo sơ đồ layout mong muốn trong ảnh 2.
+     * Cần ít nhất 5 bài để điền vào tất cả các vị trí chính xác.
+     */
+    function displayBlogs(blogs) {
+        if (!blogs || blogs.length < 5) { // Cần ít nhất 5 bài để điền đủ layout
+            $('#blogList').html('<div class="col-12 text-center text-danger">Cần ít nhất 5 bài Blog để hiển thị đầy đủ layout. Vui lòng thêm dữ liệu.</div>');
+            return;
+        }
+
+        // Lấy các bài viết cho từng vị trí
+        const leftTopBlog = blogs[0];
+        const leftBottomBlog = blogs[1];
+        const mainBlog = blogs[2];
+        const rightTopBlog = blogs[3];
+        const rightBottomBlog = blogs[4];
+        
+        let vHtml = '';
+
+        // Bố cục tổng thể theo 3 cột Bootstrap:
+        // Cột 1 (left): col-lg-3 col-md-4 col-12
+        // Cột 2 (main): col-lg-6 col-md-8 col-12
+        // Cột 3 (right): col-lg-3 col-md-12 col-12 (md-12 để các side posts xếp chồng trên tablet)
+
+        // Cột TRÁI: 2 bài viết nhỏ (col-lg-3, col-md-4, col-12)
+        vHtml += `<div class="col-lg-3 col-md-4 col-12 blog-column left-column">`;
+        vHtml += createBlogCard(leftTopBlog, 'left');
+        vHtml += createBlogCard(leftBottomBlog, 'left');
+        vHtml += `</div>`;
+
+        // Cột GIỮA: 1 bài viết lớn (col-lg-6, col-md-8, col-12)
+        vHtml += `<div class="col-lg-6 col-md-8 col-12 blog-column main-column">`;
+        vHtml += createBlogCard(mainBlog, 'main');
+        vHtml += `</div>`;
+        
+        // Cột PHẢI: 2 bài viết nhỏ (col-lg-3, col-md-12, col-12)
+        // Trên desktop, nó sẽ nằm bên phải.
+        // Trên tablet (md), nó sẽ chiếm toàn bộ chiều rộng dưới main-column.
+        vHtml += `<div class="col-lg-3 col-md-12 col-12 blog-column right-column">`;
+        vHtml += createBlogCard(rightTopBlog, 'right');
+        vHtml += createBlogCard(rightBottomBlog, 'right');
+        vHtml += `</div>`;
+
+        $('#blogList').html(vHtml);
+    }
+    function equalizeBlogColumnHeights() {
+    if ($(window).width() >= 992) { // Chỉ chạy trên Desktop (lg)
+        const $mainColumn = $('.main-column');
+        const $leftColumn = $('.left-column');
+        const $rightColumn = $('.right-column');
+
+        // Reset chiều cao trước khi tính toán
+        $leftColumn.css('height', 'auto');
+        $rightColumn.css('height', 'auto');
+
+        if ($mainColumn.length) {
+            // Lấy chiều cao của cột chính
+            const mainHeight = $mainColumn.outerHeight();
+
+            // Áp dụng chiều cao đó cho các cột bên cạnh
+            $leftColumn.css('height', mainHeight + 'px');
+            $rightColumn.css('height', mainHeight + 'px');
+        }
+    } else {
+        // Dưới Desktop, reset lại chiều cao để Flexbox/Bootstrap hoạt động tự nhiên
+        $('.blog-column').css('height', 'auto');
+    }
+}
+
+    // Hàm tải dữ liệu Blogs bằng jQuery
+    function loadBlogList() {
+         if ($('#blogList').length) {
+            $('#blogList').html('<div class="col-12 text-center">Đang tải danh sách Blogs...</div>');
+
+            $.ajax({
+                url: gAPI_URL_BLOG, 
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                allBlogs = data;
+                displayBlogs(allBlogs);
+                
+                // >>> GỌI HÀM CÂN BẰNG CHIỀU CAO TẠI ĐÂY <<<
+                equalizeBlogColumnHeights(); 
+        },
+                error: function (xhr, status, error) {
+                    console.error("Lỗi khi tải dữ liệu Blogs:", status, error);
+                    $('#blogList').html('<div class="col-12 text-center text-danger">Có lỗi xảy ra khi tải dữ liệu Blogs. Vui lòng thử lại.</div>');
+                }
+            });
+        }
+    }
+
+
+    // =========================================================
+    // 5. INITIALIZATION (Khởi tạo)
+    // =========================================================
+    $(document).ready(function () {
+        // Khởi tạo Pizza Section
+        loadPizzaList();
+        setupPizzaEvents(); 
+        
+        // Khởi tạo Blog Section
+        loadBlogList(); 
+    });
+</script>
+
+</body>
+</html>
